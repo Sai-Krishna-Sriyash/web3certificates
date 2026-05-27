@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1080 1350" width="1080" height="1350" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ribbonMain" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#d4a800"/>
+      <stop offset="18%" stop-color="#e86000"/>
+      <stop offset="40%" stop-color="#cc1040"/>
+      <stop offset="65%" stop-color="#aa0868"/>
+      <stop offset="100%" stop-color="#6600aa"/>
+    </linearGradient>
+    <linearGradient id="ribbonInner" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ff7700"/>
+      <stop offset="40%" stop-color="#cc0055"/>
+      <stop offset="100%" stop-color="#5500bb"/>
+    </linearGradient>
+    <linearGradient id="ribbonOuter" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#cc2200"/>
+      <stop offset="50%" stop-color="#aa0066"/>
+      <stop offset="100%" stop-color="#440088"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark maroon background -->
+  <rect width="1080" height="1350" fill="#1a0b10"/>
+
+  <!-- Wide background ribbon (outermost, darkest) -->
+  <path d="M 600,-80 C 1050,60 1200,400 1000,750 C 820,1050 480,1100 260,1500"
+    stroke="url(#ribbonOuter)" stroke-width="340" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Main ribbon -->
+  <path d="M 540,-60 C 980,80 1130,400 920,730 C 740,1010 430,1090 210,1470"
+    stroke="url(#ribbonMain)" stroke-width="230" fill="none" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Inner ribbon (slightly offset, gives depth) -->
+  <path d="M 490,-40 C 920,100 1060,410 855,740 C 670,1020 380,1090 175,1450"
+    stroke="url(#ribbonInner)" stroke-width="120" fill="none" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Thin bright gold accent line (outer edge) -->
+  <path d="M 470,-70 C 900,50 1080,370 870,700 C 680,990 380,1075 165,1440"
+    stroke="#e8b800" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Thin inner accent line -->
+  <path d="M 510,-50 C 950,90 1100,400 895,730 C 705,1020 405,1095 195,1460"
+    stroke="#cc8800" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Semi-transparent circle for photo area -->
+  <circle cx="790" cy="1020" r="280" fill="#2a1018" fill-opacity="0.55"/>
+</svg>
