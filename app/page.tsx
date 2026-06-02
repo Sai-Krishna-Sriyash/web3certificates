@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect, WheelEvent } from "react";
+import Link from "next/link";
 
 // ── Export resolution (must match tum-bg.png aspect ratio 4:5) ─────────────
 const CARD_W = 1080;
@@ -206,11 +207,11 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-[#0e0008] text-white flex flex-col items-center py-8 px-4">
 
-      <div className="flex flex-col lg:flex-row gap-10 items-start justify-center w-full max-w-5xl">
+      <div className="flex flex-col lg:flex-row gap-10 items-start justify-center w-full max-w-5xl mb-16">
 
         {/* ── Card preview ── */}
         <div
-          className="relative flex-shrink-0 select-none overflow-hidden"
+          className="relative shrink-0 select-none overflow-hidden"
           style={{ width: PREVIEW_W, height: PREVIEW_H }}
         >
           {/* Background — exact PNG, no changes */}
@@ -360,6 +361,33 @@ export default function Page() {
             Download card
           </button>
         </div>
+      </div>
+
+      {/* ── Navigation Cards ── */}
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 pb-12 border-t border-[#4a2040] pt-12">
+        <Link 
+          href="/certificates"
+          className="group bg-[#1a0510] border border-[#4a2040] rounded-xl p-8 hover:bg-[#2a1020] hover:-translate-y-2 hover:shadow-[0_8px_30px_rgb(234,88,12,0.15)] transition-all duration-300 ease-out"
+        >
+          <h2 className="text-2xl font-bold text-orange-500 mb-3 group-hover:text-orange-400 transition-colors">
+            Get Certificate &rarr;
+          </h2>
+          <p className="text-gray-400 leading-relaxed">
+            Check your eligibility and download your personalized Web3 Talents certificate.
+          </p>
+        </Link>
+
+        <Link 
+          href="/admin"
+          className="group bg-[#1a0510] border border-[#4a2040] rounded-xl p-8 hover:bg-[#2a1020] hover:-translate-y-2 hover:shadow-[0_8px_30px_rgb(255,255,255,0.07)] transition-all duration-300 ease-out"
+        >
+          <h2 className="text-2xl font-bold text-white mb-3 group-hover:text-gray-200 transition-colors">
+            Admin Portal &rarr;
+          </h2>
+          <p className="text-gray-400 leading-relaxed">
+            Secure login for staff to manage cohort data and upload eligibility rosters.
+          </p>
+        </Link>
       </div>
 
       <canvas ref={canvasRef} className="hidden" />
