@@ -5,6 +5,7 @@ import Papa from "papaparse";
 import { supabase } from "@/lib/supabase";
 
 export default function CsvUploader() {
+  const [targetTable, setTargetTable] = useState<"web3_talents" | "web3_mentors">("web3_talents");
   const [status, setStatus] = useState<
     "idle" | "parsing" | "uploading" | "success" | "error"
   >("idle");
@@ -22,8 +23,9 @@ export default function CsvUploader() {
       skipEmptyLines: true,
       complete: async (results) => {
         setStatus("uploading");
+        const entityName = targetTable === "web3_talents" ? "students" : "mentors";
         setMessage(
-          `Found ${results.data.length} students. Sending to database...`,
+          `Found ${results.data.length} ${entityName}. Sending to database...`,
         );
 
         // Map the CSV rows to match our Supabase table structure
@@ -35,7 +37,7 @@ export default function CsvUploader() {
 
         // Bulk insert into Supabase
         const { error } = await supabase
-          .from("web3_talents")
+          .from(targetTable)
           .insert(rowsToInsert);
 
         if (error) {
@@ -44,7 +46,7 @@ export default function CsvUploader() {
         } else {
           setStatus("success");
           setMessage(
-            `Successfully added ${rowsToInsert.length} students to the database!`,
+            `Successfully added ${rowsToInsert.length} ${entityName} to the database!`,
           );
         }
       },
@@ -57,11 +59,25 @@ export default function CsvUploader() {
 
   return (
     <div className="border-2 border-dashed border-[#4a2040] rounded-xl p-12 text-center bg-[#2a1020]/30 transition-all">
-      <h3 className="text-xl font-bold mb-2">Upload Student Cohort</h3>
+      <h3 className="text-xl font-bold mb-2">Upload Data</h3>
       <p className="text-gray-400 mb-8">
-        Upload the Web3 Talents spreadsheet (.csv) to automatically populate the
+        Upload the spreadsheet (.csv) to automatically populate the
         Supabase database.
       </p>
+
+      <div className="mb-8 max-w-xs mx-auto">
+        <label className="block text-xs font-bold uppercase tracking-widest text-orange-500 mb-2">
+          Target Database Table
+        </label>
+        <select 
+          value={targetTable}
+          onChange={(e) => setTargetTable(e.target.value as any)}
+          className="w-full bg-[#1a0510] border border-[#4a2040] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 cursor-pointer"
+        >
+          <option value="web3_talents">Student Cohort</option>
+          <option value="web3_mentors">Mentor Roster</option>
+        </select>
+      </div>
 
       {status === "idle" && (
         <input
